@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ app_name }} - {{ app_subtitle }}</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>&#9889;</text></svg>" />
+    <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+    <div id="app-root">
+        <header class="topbar">
+            <div class="topbar-left">
+                <button class="icon-btn" id="sidebar-toggle" title="Toggle navigation" aria-label="Toggle navigation">&#9776;</button>
+                <div class="brand">
+                    <span class="brand-mark">&#9889;</span>
+                    <div class="brand-text">
+                        <span class="brand-name">{{ app_name }}</span>
+                        <span class="brand-sub">{{ app_subtitle }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="topbar-right">
+                <button class="icon-btn" id="notif-btn" title="Notifications" aria-label="Notifications">
+                    &#128276;<span class="badge" id="notif-badge" hidden>0</span>
+                </button>
+                <button class="icon-btn" id="theme-toggle" title="Toggle dark/light mode" aria-label="Toggle theme">&#9789;</button>
+            </div>
+        </header>
+
+        <div class="shell">
+            <nav class="sidebar" id="sidebar">
+                <a href="#/dashboard" class="nav-item" data-route="dashboard"><span class="nav-icon">&#9635;</span>Dashboard</a>
+                <a href="#/workflows" class="nav-item" data-route="workflows"><span class="nav-icon">&#8981;</span>Workflows</a>
+                <a href="#/templates" class="nav-item" data-route="templates"><span class="nav-icon">&#9733;</span>Templates</a>
+                <a href="#/executions" class="nav-item" data-route="executions"><span class="nav-icon">&#9654;</span>Executions</a>
+                <a href="#/webhooks" class="nav-item" data-route="webhooks"><span class="nav-icon">&#128279;</span>Webhooks</a>
+                <a href="#/schedules" class="nav-item" data-route="schedules"><span class="nav-icon">&#128337;</span>Schedules</a>
+                <a href="#/data" class="nav-item" data-route="data"><span class="nav-icon">&#128451;</span>Data Store</a>
+                <a href="#/assistant" class="nav-item" data-route="assistant"><span class="nav-icon">&#10024;</span>AI Assistant</a>
+                <a href="#/analytics" class="nav-item" data-route="analytics"><span class="nav-icon">&#128202;</span>Analytics</a>
+                <a href="#/providers" class="nav-item" data-route="providers"><span class="nav-icon">&#129504;</span>AI Providers</a>
+                <a href="#/settings" class="nav-item" data-route="settings"><span class="nav-icon">&#9881;</span>Settings</a>
+                <div class="sidebar-footer">Built by {{ author }}</div>
+            </nav>
+
+            <main class="content" id="content">
+                <div class="loading-splash">Loading FlowForge AI&hellip;</div>
+            </main>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+
+    <template id="tpl-notifications-panel">
+        <div class="notif-panel" id="notif-panel">
+            <div class="notif-panel-header">
+                <strong>Notifications</strong>
+                <button class="link-btn" id="notif-mark-all">Mark all read</button>
+            </div>
+            <div class="notif-list" id="notif-list"></div>
+        </div>
+    </template>
+
+    <script src="/static/js/workflow-editor.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

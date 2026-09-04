@@ -1,0 +1,46 @@
+services:
+  - type: web
+    name: flowforge-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: WEB_CONCURRENCY
+        value: "1"
+      - key: PRIMARY_AI_PROVIDER
+        value: openai
+      - key: FALLBACK_AI_PROVIDER
+        value: anthropic
+      - key: SECONDARY_FALLBACK_AI_PROVIDER
+        value: gemini
+      - key: ALLOW_PRIVATE_HTTP_REQUESTS
+        value: "false"
+      - key: MAX_AI_RETRIES
+        value: "2"
+      - key: MAX_NODE_RETRIES
+        value: "3"
+      - key: MAX_PARALLEL_NODES
+        value: "5"
+      - key: MAX_WORKFLOW_EXECUTION_SECONDS
+        value: "300"
+      - key: MAX_WORKFLOW_CHAIN_DEPTH
+        value: "5"
+      - key: MIN_SCHEDULE_INTERVAL_SECONDS
+        value: "60"
+      - key: MAX_WEBHOOK_PAYLOAD_BYTES
+        value: "1048576"
+      - key: MAX_HTTP_RESPONSE_BYTES
+        value: "1048576"
+      - key: MAX_AI_INPUT_CHARS
+        value: "50000"
+      # Set real values for these in the Render dashboard -- never commit
+      # actual secrets to this file or to git.
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
