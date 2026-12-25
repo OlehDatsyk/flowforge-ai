@@ -387,3 +387,7 @@ Loop Nodes, Sub-Workflows, a Human Approval Node, Email/Gmail/Slack/Discord/Tele
 ---
 
 Built by **Oleh Datsyk**.
+
+## License
+
+Released under the [MIT License](LICENSE). Copyright (c) 2026 Oleh Datsyk.
