@@ -34,6 +34,12 @@ def _fresh_test_database():
     if TEST_DB_PATH.exists():
         TEST_DB_PATH.unlink()
     yield
+    # Close the pooled connections first: on Windows an open SQLite file
+    # cannot be deleted (WinError 32), which turned the last test into an
+    # error at teardown.
+    from database import engine
+
+    engine.dispose()
     if TEST_DB_PATH.exists():
         TEST_DB_PATH.unlink()
 
