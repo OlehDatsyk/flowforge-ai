@@ -79,8 +79,9 @@ templates = Jinja2Templates(directory="templates")
 @app.get("/", response_class=HTMLResponse)
 async def root(request: Request):
     return templates.TemplateResponse(
+        request,
         "index.html",
-        {"request": request, "app_name": settings.APP_NAME, "app_subtitle": settings.APP_SUBTITLE, "author": settings.AUTHOR},
+        {"app_name": settings.APP_NAME, "app_subtitle": settings.APP_SUBTITLE, "author": settings.AUTHOR},
     )
 
 
