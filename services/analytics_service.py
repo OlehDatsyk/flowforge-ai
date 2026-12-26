@@ -7,13 +7,13 @@ are simply zero.
 """
 from __future__ import annotations
 
-import datetime as dt
 from collections import Counter
 
 from sqlalchemy import func
 
 from database import session_scope
 from models import AILog, Execution, NodeExecution, Schedule, Webhook, Workflow
+from timeutil import utcnow
 
 
 def get_dashboard_summary() -> dict:
@@ -21,7 +21,7 @@ def get_dashboard_summary() -> dict:
         total_workflows = db.query(func.count(Workflow.id)).scalar() or 0
         active_workflows = db.query(func.count(Workflow.id)).filter(Workflow.status == "active").scalar() or 0
 
-        today_start = dt.datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+        today_start = utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
         executions_today = db.query(func.count(Execution.id)).filter(Execution.started_at >= today_start).scalar() or 0
 
         total_executions = db.query(func.count(Execution.id)).scalar() or 0

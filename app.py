@@ -11,7 +11,6 @@ Built by Oleh Datsyk.
 """
 from __future__ import annotations
 
-import datetime as dt
 import logging
 from contextlib import asynccontextmanager
 
@@ -48,6 +47,7 @@ from services import (
     webhook_service,
 )
 from engine.registry import registry
+from timeutil import utcnow
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 logger = logging.getLogger("flowforge.app")
@@ -93,7 +93,7 @@ async def health() -> dict:
         "status": "healthy",
         "application": settings.APP_NAME,
         "version": settings.APP_VERSION,
-        "time": dt.datetime.utcnow().isoformat() + "Z",
+        "time": utcnow().isoformat() + "Z",
     }
 
 
@@ -161,7 +161,7 @@ async def update_workflow(workflow_id: str, payload: WorkflowUpdate, db: Session
         version = WorkflowVersion(workflow_id=workflow.id, version_number=new_version_number, definition=payload.definition.model_dump())
         db.add(version)
         workflow.current_version = new_version_number
-    workflow.updated_at = dt.datetime.utcnow()
+    workflow.updated_at = utcnow()
     db.commit()
     return _workflow_public(db, workflow)
 

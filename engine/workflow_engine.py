@@ -12,7 +12,6 @@ inactive path are marked SKIPPED, not executed.
 from __future__ import annotations
 
 import asyncio
-import datetime as dt
 import logging
 from typing import Any, Awaitable, Callable
 
@@ -24,6 +23,7 @@ from engine.registry import registry
 from engine.validator import validate_workflow
 from nodes.base import NodeError, NodeExecutionError, NodeResult
 from schemas import WorkflowDefinition
+from timeutil import utcnow
 
 logger = logging.getLogger("flowforge.engine")
 
@@ -200,7 +200,7 @@ class WorkflowEngine:
                 return
 
             context.node_status[nid] = RUNNING
-            started = dt.datetime.utcnow()
+            started = utcnow()
             await on_event(
                 "node_started",
                 {"node_id": nid, "node_type": node_def.type, "node_name": node_def.name or node_def.id},
@@ -247,7 +247,7 @@ class WorkflowEngine:
                     )
                     await asyncio.sleep(delay)
 
-            finished = dt.datetime.utcnow()
+            finished = utcnow()
             duration_ms = int((finished - started).total_seconds() * 1000)
 
             if result.status == "success":
