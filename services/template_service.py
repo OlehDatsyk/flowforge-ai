@@ -8,7 +8,6 @@ global template definition itself is never mutated.
 """
 from __future__ import annotations
 
-import datetime as dt
 from typing import Any
 
 from database import session_scope

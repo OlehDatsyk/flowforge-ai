@@ -14,7 +14,6 @@ from __future__ import annotations
 import datetime as dt
 import logging
 from contextlib import asynccontextmanager
-from typing import Any
 
 from fastapi import Depends, FastAPI, HTTPException, Request, WebSocket, WebSocketDisconnect
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -27,7 +26,7 @@ from ai import router as ai_router
 from config import settings
 from database import get_db, init_db
 from engine.validator import validate_workflow
-from models import Execution, NodeExecution, Notification, Webhook, Workflow, WorkflowData, WorkflowVersion
+from models import Execution, NodeExecution, Notification, Workflow, WorkflowData, WorkflowVersion
 from realtime.websocket_manager import connection_manager
 from schemas import (
     AIGenerateWorkflowRequest,
@@ -37,7 +36,6 @@ from schemas import (
     ScheduleUpdate,
     WebhookCreate,
     WorkflowCreate,
-    WorkflowDefinition,
     WorkflowUpdate,
 )
 from security.limits import rate_limiter

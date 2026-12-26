@@ -12,7 +12,7 @@ from typing import Any
 
 from database import session_scope
 from engine.context import WorkflowExecutionContext
-from engine.registry import NodeTypeDef, PortDef, registry
+from engine.registry import NodeTypeDef, registry
 from models import WorkflowData
 from nodes.base import BaseNode, NodeExecutionError, NodeResult
 
