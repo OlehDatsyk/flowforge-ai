@@ -24,6 +24,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from database import Base
+from timeutil import utcnow
 
 
 def _uuid() -> str:
@@ -31,7 +32,7 @@ def _uuid() -> str:
 
 
 def _now() -> dt.datetime:
-    return dt.datetime.utcnow()
+    return utcnow()
 
 
 class Workflow(Base):

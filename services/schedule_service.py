@@ -20,6 +20,7 @@ from database import session_scope
 from models import AutomationLog, Schedule, Workflow
 from schemas import ScheduleCreate, ScheduleUpdate
 from services import execution_service
+from timeutil import utcnow
 
 logger = logging.getLogger("flowforge.scheduler")
 
@@ -59,7 +60,7 @@ def create_schedule(payload: ScheduleCreate) -> dict:
             interval_seconds=payload.interval_seconds,
             description=payload.description,
             enabled=payload.enabled,
-            next_run_at=dt.datetime.utcnow() + dt.timedelta(seconds=payload.interval_seconds),
+            next_run_at=utcnow() + dt.timedelta(seconds=payload.interval_seconds),
         )
         db.add(s)
         db.flush()
@@ -115,7 +116,7 @@ def delete_schedule(schedule_id: str) -> bool:
 
 
 async def _dispatch_due_schedules() -> None:
-    now = dt.datetime.utcnow()
+    now = utcnow()
     due: list[tuple[str, str, int]] = []
     with session_scope() as db:
         rows = (
@@ -150,8 +151,8 @@ async def _dispatch_due_schedules() -> None:
             s = db.query(Schedule).filter(Schedule.id == schedule_id).first()
             if s:
                 s.running = False
-                s.last_run_at = dt.datetime.utcnow()
-                s.next_run_at = dt.datetime.utcnow() + dt.timedelta(seconds=interval_seconds)
+                s.last_run_at = utcnow()
+                s.next_run_at = utcnow() + dt.timedelta(seconds=interval_seconds)
                 s.last_status = status
             db.add(AutomationLog(event_type="schedule_fired", message=f"Schedule {schedule_id} -> {status}", workflow_id=workflow_id))
 

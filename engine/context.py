@@ -13,6 +13,8 @@ import datetime as dt
 from dataclasses import dataclass, field
 from typing import Any
 
+from timeutil import utcnow
+
 
 @dataclass
 class WorkflowExecutionContext:
@@ -26,7 +28,7 @@ class WorkflowExecutionContext:
     node_status: dict[str, str] = field(default_factory=dict)
     active_output_ports: dict[str, set[str]] = field(default_factory=dict)
     status: str = "queued"
-    started_at: dt.datetime = field(default_factory=dt.datetime.utcnow)
+    started_at: dt.datetime = field(default_factory=utcnow)
     chain_depth: int = 0
     cancel_requested: bool = False
     secrets: dict[str, str] = field(default_factory=dict)

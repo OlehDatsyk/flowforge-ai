@@ -18,6 +18,7 @@ from database import session_scope
 from models import AutomationLog, Webhook, Workflow
 from security.limits import enforce_payload_size, rate_limiter
 from services import execution_service
+from timeutil import utcnow
 
 
 class WebhookError(Exception):
@@ -121,9 +122,7 @@ async def handle_incoming_webhook(webhook_id: str, raw_body: bytes, headers: dic
             if not hmac.compare_digest(provided_hash, wh.secret_hash):
                 raise WebhookError(401, "Invalid or missing webhook secret.")
 
-        import datetime as dt
-
-        wh.last_triggered_at = dt.datetime.utcnow()
+        wh.last_triggered_at = utcnow()
         wh.total_triggers += 1
         wh.last_status = "received"
         workflow_id = wh.workflow_id

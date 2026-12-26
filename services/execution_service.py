@@ -10,7 +10,6 @@ execution_id back immediately and can watch it live.
 from __future__ import annotations
 
 import asyncio
-import datetime as dt
 import logging
 from typing import Any
 
@@ -21,6 +20,7 @@ from models import AILog, AutomationLog, Execution, Notification, NodeExecution,
 from realtime.websocket_manager import connection_manager
 from schemas import WorkflowDefinition
 from security.redaction import redact
+from timeutil import utcnow
 
 logger = logging.getLogger("flowforge.execution")
 
@@ -38,7 +38,7 @@ def reset_orphaned_executions() -> None:
         stuck = db.query(Execution).filter(Execution.status.in_(["queued", "running"])).all()
         for e in stuck:
             e.status = "failed"
-            e.finished_at = dt.datetime.utcnow()
+            e.finished_at = utcnow()
             e.error = {"code": "SERVER_RESTARTED", "message": "The server restarted while this execution was in progress."}
 
 
@@ -77,7 +77,7 @@ async def start_execution(
             status="queued",
             chain_depth=chain_depth,
             input_data=redact(trigger_input),
-            started_at=dt.datetime.utcnow(),
+            started_at=utcnow(),
         )
         db.add(execution)
         db.flush()
@@ -85,7 +85,7 @@ async def start_execution(
 
         if not validation.valid:
             execution.status = "failed"
-            execution.finished_at = dt.datetime.utcnow()
+            execution.finished_at = utcnow()
             execution.error = {"code": "VALIDATION_FAILED", "message": "; ".join(validation.errors)}
             db.add(
                 AutomationLog(
@@ -150,7 +150,7 @@ async def _run_in_background(
             exec_row = db.query(Execution).filter(Execution.id == execution_id).first()
             if exec_row:
                 exec_row.status = context.status
-                exec_row.finished_at = dt.datetime.utcnow()
+                exec_row.finished_at = utcnow()
                 exec_row.duration_ms = int((exec_row.finished_at - exec_row.started_at).total_seconds() * 1000)
                 exec_row.output_data = redact(final_output)
                 if context.status in ("failed", "partially_failed"):
@@ -169,7 +169,7 @@ async def _run_in_background(
             exec_row = db.query(Execution).filter(Execution.id == execution_id).first()
             if exec_row:
                 exec_row.status = "failed"
-                exec_row.finished_at = dt.datetime.utcnow()
+                exec_row.finished_at = utcnow()
                 exec_row.error = {"code": "MAX_CHAIN_DEPTH_EXCEEDED", "message": str(exc)}
         await connection_manager.broadcast(execution_id, "workflow_failed", {"error": {"code": "MAX_CHAIN_DEPTH_EXCEEDED", "message": str(exc)}})
     except Exception as exc:  # pragma: no cover - defensive top-level guard
@@ -178,7 +178,7 @@ async def _run_in_background(
             exec_row = db.query(Execution).filter(Execution.id == execution_id).first()
             if exec_row:
                 exec_row.status = "failed"
-                exec_row.finished_at = dt.datetime.utcnow()
+                exec_row.finished_at = utcnow()
                 exec_row.error = {"code": "ENGINE_INTERNAL_ERROR", "message": str(exc)}
         await connection_manager.broadcast(execution_id, "workflow_failed", {"error": {"code": "ENGINE_INTERNAL_ERROR", "message": str(exc)}})
     finally:
@@ -203,7 +203,7 @@ async def _persist_event(execution_id: str, workflow_id: str, event_type: str, p
                         node_type=payload.get("node_type", ""),
                         node_name=payload.get("node_name", node_id),
                         status="running",
-                        started_at=dt.datetime.utcnow(),
+                        started_at=utcnow(),
                     )
                 )
         elif event_type in ("node_completed", "node_failed", "node_skipped") and node_id:
@@ -213,11 +213,11 @@ async def _persist_event(execution_id: str, workflow_id: str, event_type: str, p
                 .first()
             )
             if row is None:
-                row = NodeExecution(execution_id=execution_id, node_id=node_id, node_type=payload.get("node_type", ""), started_at=dt.datetime.utcnow())
+                row = NodeExecution(execution_id=execution_id, node_id=node_id, node_type=payload.get("node_type", ""), started_at=utcnow())
                 db.add(row)
             status_map = {"node_completed": "success", "node_failed": "failed", "node_skipped": "skipped"}
             row.status = status_map[event_type]
-            row.finished_at = dt.datetime.utcnow()
+            row.finished_at = utcnow()
             row.duration_ms = payload.get("duration_ms")
             row.retry_count = payload.get("retry_count", 0)
             if event_type == "node_completed":
