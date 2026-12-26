@@ -18,7 +18,7 @@ from ai.base import SAFETY_PREAMBLE
 from ai.router import call as ai_call
 from config import settings
 from engine.context import WorkflowExecutionContext
-from engine.registry import NodeTypeDef, PortDef, registry
+from engine.registry import NodeTypeDef, registry
 from nodes.base import BaseNode, NodeExecutionError, NodeResult
 
 

@@ -11,7 +11,7 @@ import httpx
 
 from config import settings
 from engine.context import WorkflowExecutionContext
-from engine.registry import NodeTypeDef, PortDef, registry
+from engine.registry import NodeTypeDef, registry
 from nodes.base import BaseNode, NodeExecutionError, NodeResult
 from security.redaction import redact
 from security.url_validator import validate_url

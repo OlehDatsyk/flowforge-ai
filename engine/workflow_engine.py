@@ -19,7 +19,7 @@ from typing import Any, Awaitable, Callable
 from config import settings
 from engine.context import WorkflowExecutionContext
 from engine.expressions import ExpressionError, resolve_value
-from engine.graph import CycleError, WorkflowGraph
+from engine.graph import WorkflowGraph
 from engine.registry import registry
 from engine.validator import validate_workflow
 from nodes.base import NodeError, NodeExecutionError, NodeResult

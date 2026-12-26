@@ -9,7 +9,7 @@ anywhere in the execution path.
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Any, Callable, Type
+from typing import Any, Type
 
 
 @dataclass

@@ -10,7 +10,6 @@ and `{{nodes.<trigger_id>.output...}}` works the same as `{{trigger...}}`.
 """
 from __future__ import annotations
 
-from typing import Any
 
 from engine.context import WorkflowExecutionContext
 from engine.registry import NodeTypeDef, PortDef, registry
